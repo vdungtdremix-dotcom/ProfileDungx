@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -24,7 +24,6 @@
             position: relative;
         }
 
-        /* --- CSS CHO LOADING SCREEN --- */
         #loading-screen {
             position: fixed;
             top: 0;
@@ -40,10 +39,10 @@
             transition: opacity 0.6s ease, visibility 0.6s ease;
         }
 
-            #loading-screen.hidden {
-                opacity: 0;
-                visibility: hidden;
-            }
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
 
         .loading-image {
             width: 160px;
@@ -102,18 +101,10 @@
         }
 
         @keyframes pulseAvatar {
-            0% {
-                transform: scale(0.95);
-                box-shadow: 0 0 20px rgba(35, 213, 171, 0.2);
-            }
-
-            100% {
-                transform: scale(1.05);
-                box-shadow: 0 0 45px rgba(231, 60, 126, 0.6);
-            }
+            0% { transform: scale(0.95); box-shadow: 0 0 20px rgba(35, 213, 171, 0.2); }
+            100% { transform: scale(1.05); box-shadow: 0 0 45px rgba(231, 60, 126, 0.6); }
         }
 
-        /* --- DÒNG CHỮ CHẠY --- */
         .marquee-container {
             position: absolute;
             top: 20px;
@@ -135,27 +126,14 @@
         }
 
         @keyframes scrollingText {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-100%);
-            }
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
         }
 
         @keyframes gradientRamp {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .blur-blob {
@@ -166,31 +144,12 @@
             animation: moveBlobs 15s infinite alternate ease-in-out;
         }
 
-        .blob-1 {
-            width: 300px;
-            height: 300px;
-            background: #ffeb3b;
-            top: 10%;
-            left: 20%;
-        }
-
-        .blob-2 {
-            width: 400px;
-            height: 400px;
-            background: #8e24aa;
-            bottom: 10%;
-            right: 10%;
-            animation-delay: -5s;
-        }
+        .blob-1 { width: 300px; height: 300px; background: #ffeb3b; top: 10%; left: 20%; }
+        .blob-2 { width: 400px; height: 400px; background: #8e24aa; bottom: 10%; right: 10%; animation-delay: -5s; }
 
         @keyframes moveBlobs {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                transform: translate(150px, -100px) scale(1.3);
-            }
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(150px, -100px) scale(1.3); }
         }
 
         .fan-container {
@@ -198,7 +157,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 380px;
+            width: 380px; 
             height: 550px;
             display: flex;
             justify-content: center;
@@ -206,7 +165,6 @@
             perspective: 1000px;
         }
 
-        /* --- HIỆU ỨNG CC GLASS CHO CÁC PANEL CHÍNH --- */
         .glass-panel {
             position: absolute;
             width: 100%;
@@ -233,77 +191,32 @@
             transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease, opacity 0.5s ease, box-shadow 0.5s ease;
         }
 
-            .glass-panel::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -150%;
-                width: 50%;
-                height: 100%;
-                background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
-                transform: skewX(-25deg);
-                transition: left 0.7s ease;
-                pointer-events: none;
-                z-index: 1;
-            }
-
-            .glass-panel > * {
-                position: relative;
-                z-index: 2;
-            }
-
-            .glass-panel::-webkit-scrollbar {
-                display: none;
-            }
-
-        .panel-1 {
-            --rot: 0deg;
-            --tx: 0px;
-            --ty: 0px;
-            --s: 1;
-            z-index: 4;
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .panel-2 {
-            --rot: 0deg;
-            --tx: 0px;
-            --ty: 10px;
-            --s: 0.98;
-            z-index: 3;
-        }
+        .glass-panel > * { position: relative; z-index: 2; }
+        .glass-panel::-webkit-scrollbar { display: none; }
 
-        .panel-3 {
-            --rot: 0deg;
-            --tx: 0px;
-            --ty: 20px;
-            --s: 0.96;
-            z-index: 2;
-        }
+        .panel-1 { --rot: 0deg; --tx: 0px; --ty: 0px; --s: 1; z-index: 4; }
+        .panel-2 { --rot: 0deg; --tx: 0px; --ty: 10px; --s: 0.98; z-index: 3; }
+        .panel-3 { --rot: 0deg; --tx: 0px; --ty: 20px; --s: 0.96; z-index: 2; }
 
-        .fan-container:not(.has-active):hover .panel-1 {
-            --rot: -5deg;
-            --tx: -360px;
-            --ty: 10px;
-            --s: 1;
-        }
+        .fan-container:not(.has-active):hover .panel-1 { --rot: -5deg; --tx: -360px; --ty: 10px; --s: 1; }
+        .fan-container:not(.has-active):hover .panel-2 { --rot: 0deg; --tx: 0px; --ty: -20px; --s: 1; }
+        .fan-container:not(.has-active):hover .panel-3 { --rot: 5deg; --tx: 360px; --ty: 10px; --s: 1; }
 
-        .fan-container:not(.has-active):hover .panel-2 {
-            --rot: 0deg;
-            --tx: 0px;
-            --ty: -20px;
-            --s: 1;
-        }
-
-        .fan-container:not(.has-active):hover .panel-3 {
-            --rot: 5deg;
-            --tx: 360px;
-            --ty: 10px;
-            --s: 1;
-        }
-
-        .fan-container:not(.has-active) .glass-panel:hover::before {
-            left: 200%;
-        }
+        .fan-container:not(.has-active) .glass-panel:hover::before { left: 200%; }
 
         .fan-container:not(.has-active) .glass-panel:hover {
             --rot: 0deg !important;
@@ -339,18 +252,15 @@
             pointer-events: none;
         }
 
-        /* --- XỬ LÝ TRƯỢT KHI PANEL ĐƯỢC CLICK --- */
         .fan-container.p1-active .panel-1,
         .fan-container.p2-active .panel-2 {
-            /* Tăng độ lệch sang trái xa hơn nữa để không dính vào bảng phụ */
             --tx: -260px !important;
         }
 
-        /* --- CÁC MODEL PHỤ BÊN PHẢI (CÔNG TY & KỸ NĂNG) --- */
         .company-panel,
         .skills-detail-panel {
             position: absolute;
-            width: 440px;
+            width: 440px; 
             height: 480px;
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%);
             backdrop-filter: blur(25px) saturate(150%);
@@ -373,13 +283,11 @@
             z-index: 25;
         }
 
-        /* Hiện Model Phụ sang bên phải */
         .fan-container.p1-active .company-panel,
         .fan-container.p2-active .skills-detail-panel {
             opacity: 1;
             pointer-events: auto;
-            /* Tăng độ lệch sang phải xa hơn để tách biệt rõ ràng */
-            --tx: 260px;
+            --tx: 260px; 
             --s: 1.05;
         }
 
@@ -390,13 +298,7 @@
             padding-bottom: 15px;
         }
 
-            .side-panel-header h2 {
-                margin: 0;
-                font-size: 22px;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            }
+        .side-panel-header h2 { margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 
         .anim-text {
             opacity: 0;
@@ -406,48 +308,23 @@
             line-height: 1.5;
             display: flex;
             align-items: center;
-            white-space: nowrap;
+            white-space: nowrap; 
         }
 
         .fan-container.p1-active .company-panel .anim-text,
-        .fan-container.p2-active .skills-detail-panel .anim-text {
-            animation: textReveal 0.6s forwards;
+        .fan-container.p2-active .skills-detail-panel .anim-text { 
+            animation: textReveal 0.6s forwards; 
         }
 
-        .anim-text i {
-            width: 25px;
-            color: #ffeb3b;
-            font-size: 18px;
-            margin-right: 10px;
-            text-shadow: 0 0 5px rgba(255, 235, 59, 0.5);
-        }
+        .anim-text i { width: 25px; color: #ffeb3b; font-size: 18px; margin-right: 10px; text-shadow: 0 0 5px rgba(255, 235, 59, 0.5); }
 
-        .delay-1 {
-            animation-delay: 0.3s;
-        }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.5s; }
+        .delay-3 { animation-delay: 0.7s; }
+        .delay-4 { animation-delay: 0.9s; }
+        .delay-5 { animation-delay: 1.1s; } 
 
-        .delay-2 {
-            animation-delay: 0.5s;
-        }
-
-        .delay-3 {
-            animation-delay: 0.7s;
-        }
-
-        .delay-4 {
-            animation-delay: 0.9s;
-        }
-
-        .delay-5 {
-            animation-delay: 1.1s;
-        }
-
-        @keyframes textReveal {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        @keyframes textReveal { to { opacity: 1; transform: translateY(0); } }
 
         .map-link {
             display: inline-flex;
@@ -464,17 +341,9 @@
             font-weight: 600;
         }
 
-            .map-link i {
-                color: #fff;
-            }
+        .map-link i { color: #fff; }
+        .map-link:hover { background: rgba(35, 213, 171, 0.6); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(35, 213, 171, 0.3); }
 
-            .map-link:hover {
-                background: rgba(35, 213, 171, 0.6);
-                transform: translateY(-3px);
-                box-shadow: 0 5px 15px rgba(35, 213, 171, 0.3);
-            }
-
-        /* Nút Close */
         .close-btn {
             position: absolute;
             top: 15px;
@@ -495,17 +364,9 @@
             z-index: 40;
         }
 
-        .glass-panel.active .close-btn {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .glass-panel.active .close-btn { opacity: 1; pointer-events: auto; }
+        .close-btn:hover { background: rgba(255, 0, 0, 0.7); transform: scale(1.1); }
 
-        .close-btn:hover {
-            background: rgba(255, 0, 0, 0.7);
-            transform: scale(1.1);
-        }
-
-        /* --- NÚT ĐIỀU HƯỚNG MŨI TÊN --- */
         .nav-btn {
             position: absolute;
             bottom: 20px;
@@ -530,13 +391,8 @@
             pointer-events: auto;
         }
 
-        .nav-btn.prev {
-            left: 20px;
-        }
-
-        .nav-btn.next {
-            right: 20px;
-        }
+        .nav-btn.prev { left: 20px; }
+        .nav-btn.next { right: 20px; }
 
         .nav-btn:hover {
             background: rgba(35, 213, 171, 0.8);
@@ -544,28 +400,9 @@
             box-shadow: 0 5px 15px rgba(35, 213, 171, 0.4);
         }
 
-        .panel-header {
-            text-align: center;
-            margin-bottom: 20px;
-            flex-shrink: 0;
-        }
-
-            .panel-header h1 {
-                margin: 0;
-                font-size: 24px;
-                letter-spacing: 1px;
-                text-transform: uppercase;
-                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            }
-
-            .panel-header h3 {
-                margin: 0;
-                font-size: 22px;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1.5px;
-                text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-            }
+        .panel-header { text-align: center; margin-bottom: 20px; flex-shrink: 0; }
+        .panel-header h1 { margin: 0; font-size: 24px; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .panel-header h3 { margin: 0; font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
 
         .avatar-image {
             width: 100px;
@@ -578,183 +415,44 @@
             object-fit: cover;
         }
 
-        .info-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-            .info-list li {
-                font-size: 14px;
-                padding: 12px 15px;
-                background: rgba(255, 255, 255, 0.05);
-                border-radius: 12px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                border: 1px solid transparent;
-                transition: all 0.3s ease;
-            }
-
-        .glass-panel.active .info-list li:hover {
-            transform: scale(1.03) translateX(5px);
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .info-list .label {
-            font-weight: 600;
-            width: 35%;
-        }
-
-        .info-list .value {
-            width: 65%;
-            text-align: right;
+        .info-list { list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+        .info-list li { font-size: 14px; padding: 12px 15px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid transparent; transition: all 0.3s ease; }
+        .glass-panel.active .info-list li:hover { transform: scale(1.03) translateX(5px); background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        .info-list .label { font-weight: 600; width: 35%; }
+        .info-list .value { 
+            width: 65%; 
+            text-align: right; 
             font-weight: 500;
-            white-space: nowrap;
+            white-space: nowrap; 
             overflow: hidden;
-            text-overflow: ellipsis;
+            text-overflow: ellipsis; 
         }
 
-        .skills-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .skills-list { list-style-type: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+        .skills-list li { 
+            font-size: 14px; padding: 12px 15px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; display: flex; align-items: center; border: 1px solid transparent; transition: all 0.3s ease; 
+            white-space: nowrap; 
         }
+        .glass-panel.active .skills-list li:hover { transform: scale(1.03) translateX(-5px); background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.5); }
 
-            .skills-list li {
-                font-size: 14px;
-                padding: 12px 15px;
-                background: rgba(255, 255, 255, 0.05);
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                border: 1px solid transparent;
-                transition: all 0.3s ease;
-                white-space: nowrap;
-            }
+        .software-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 16px; margin-right: 15px; font-family: Arial, sans-serif; flex-shrink: 0; }
+        .ae-icon { background-color: #00005B; color: #9999FF; border: 2px solid #9999FF; }
+        .ps-icon { background-color: #001E36; color: #31A8FF; border: 2px solid #31A8FF; }
+        .pr-icon { background-color: #00005B; color: #EA77FF; border: 2px solid #EA77FF; }
+        .av-icon { background-color: #0f172a; color: #06b6d4; border: 2px solid #06b6d4; }
+        .dev-icon { background-color: #1e1e1e; color: #facc15; border: 2px solid #facc15; font-size: 14px; }
 
-        .glass-panel.active .skills-list li:hover {
-            transform: scale(1.03) translateX(-5px);
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-        }
+        .social-card-content { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-top: 30px; }
+        .social-icon { display: flex; justify-content: center; align-items: center; width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; font-size: 26px; border: 1px solid rgba(255, 255, 255, 0.3); transition: all 0.3s ease; }
+        .glass-panel.active .social-icon:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+        .social-icon.fb:hover { background: #1877F2; border-color: #1877F2; }
+        .social-icon.yt:hover { background: #FF0000; border-color: #FF0000; }
+        .social-icon.tt:hover { background: #000000; border-color: #000000; }
 
-        .software-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-weight: 700;
-            font-size: 16px;
-            margin-right: 15px;
-            font-family: Arial, sans-serif;
-            flex-shrink: 0;
-        }
-
-        .ae-icon {
-            background-color: #00005B;
-            color: #9999FF;
-            border: 2px solid #9999FF;
-        }
-
-        .ps-icon {
-            background-color: #001E36;
-            color: #31A8FF;
-            border: 2px solid #31A8FF;
-        }
-
-        .pr-icon {
-            background-color: #00005B;
-            color: #EA77FF;
-            border: 2px solid #EA77FF;
-        }
-
-        .av-icon {
-            background-color: #0f172a;
-            color: #06b6d4;
-            border: 2px solid #06b6d4;
-        }
-
-        .dev-icon {
-            background-color: #1e1e1e;
-            color: #facc15;
-            border: 2px solid #facc15;
-            font-size: 14px;
-        }
-
-        .social-card-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-top: 30px;
-        }
-
-        .social-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            text-decoration: none;
-            font-size: 26px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .glass-panel.active .social-icon:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .social-icon.fb:hover {
-            background: #1877F2;
-            border-color: #1877F2;
-        }
-
-        .social-icon.yt:hover {
-            background: #FF0000;
-            border-color: #FF0000;
-        }
-
-        .social-icon.tt:hover {
-            background: #000000;
-            border-color: #000000;
-        }
-
-        .instruction-text {
-            text-align: center;
-            margin-top: auto;
-            font-size: 13px;
-            opacity: 0.6;
-            padding-top: 15px;
-            transition: opacity 0.3s;
-        }
-
-        .glass-panel.active .instruction-text {
-            opacity: 0;
-            pointer-events: none;
-        }
+        .instruction-text { text-align: center; margin-top: auto; font-size: 13px; opacity: 0.6; padding-top: 15px; transition: opacity 0.3s; }
+        .glass-panel.active .instruction-text { opacity: 0; pointer-events: none; }
     </style>
 </head>
 <body class="text-center">
@@ -774,7 +472,7 @@
 
     <div class="marquee-container">
         <div class="marquee-text">
-            Xin chào, Mình là Nguyễn Văn Dũng, 90% cơ thể mình là âm nhạc, rất vui khi được bạn ghé thăm qua web mình
+            Chào các mày :))
         </div>
     </div>
 
@@ -783,7 +481,6 @@
 
     <div class="fan-container">
 
-        <!-- PANEL CÔNG TY (HIỆN KHI CLICK PANEL 1) -->
         <div class="company-panel">
             <div class="side-panel-header">
                 <h2>Thông tin Công Ty</h2>
@@ -791,7 +488,7 @@
 
             <div class="anim-text delay-1">
                 <i class="fas fa-building"></i>
-                <span><b>Tên Công Ty:</b> Truyền Thông & Giải Trí TD</span>
+                <span><b>Tên Công Ty:</b> Truyền Thông & Giải Trí TD Network</span>
             </div>
 
             <div class="anim-text delay-2">
@@ -804,12 +501,11 @@
                 <span><b>Giám đốc:</b> Nguyễn Văn Dũng</span>
             </div>
 
-            <a href="https://maps.google.com/?q=Tam+Duong+Phu+Tho" target="_blank" class="anim-text delay-4 map-link">
+            <a href="https://maps.app.goo.gl/yZb53w6fmKf1tmhn9" target="_blank" class="anim-text delay-4 map-link">
                 <i class="fas fa-map-marker-alt"></i> Xem trên bản đồ
             </a>
         </div>
 
-        <!-- PANEL CHI TIẾT KỸ NĂNG (HIỆN KHI CLICK PANEL 2) -->
         <div class="skills-detail-panel">
             <div class="side-panel-header">
                 <h2>Mô tả Kỹ năng</h2>
@@ -836,10 +532,9 @@
             </div>
         </div>
 
-        <!-- PANEL 1 -->
         <div class="glass-panel panel-1">
             <div class="close-btn"><i class="fas fa-times"></i></div>
-
+            
             <div class="nav-btn prev"><i class="fas fa-chevron-left"></i></div>
             <div class="nav-btn next"><i class="fas fa-chevron-right"></i></div>
 
@@ -858,7 +553,6 @@
             <div class="instruction-text">Click để xem chi tiết</div>
         </div>
 
-        <!-- PANEL 2 -->
         <div class="glass-panel panel-2">
             <div class="close-btn"><i class="fas fa-times"></i></div>
 
@@ -880,7 +574,6 @@
             <div class="instruction-text">Click để xem chi tiết</div>
         </div>
 
-        <!-- PANEL 3 -->
         <div class="glass-panel panel-3">
             <div class="close-btn"><i class="fas fa-times"></i></div>
 
@@ -893,8 +586,8 @@
                 </div>
                 <div class="social-links">
                     <a href="https://www.facebook.com/taolanguyenvandung205" target="_blank" class="social-icon fb"><i class="fab fa-facebook-f"></i></a>
-                    <a href=@string.Format("https://www.youtube.com/@nhactretiktok-td") target="_blank" class="social-icon yt"><i class="fab fa-youtube"></i></a>
-                    <a href=@string.Format("https://www.tiktok.com/@tlynh.2001") target="_blank" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@nhactretiktok-td" target="_blank" class="social-icon yt"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com/@tlynh.2001" target="_blank" class="social-icon tt"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
             <div class="instruction-text">Click để xem chi tiết</div>
@@ -903,7 +596,6 @@
     </div>
 
     <script>
-        // Loading Logic
         document.addEventListener("DOMContentLoaded", () => {
             const loadingScreen = document.getElementById('loading-screen');
             const loadingPercent = document.getElementById('loading-percent');
@@ -929,15 +621,14 @@
             }, 60);
         });
 
-        // Xử lý Sự Kiện Panels
         const container = document.querySelector('.fan-container');
         const panels = document.querySelectorAll('.glass-panel');
         const closeBtns = document.querySelectorAll('.close-btn');
-        const panelsArray = Array.from(panels);
+        const panelsArray = Array.from(panels); 
 
         function updateSidePanels(activePanel) {
             container.classList.remove('p1-active', 'p2-active');
-
+            
             if (activePanel.classList.contains('panel-1')) {
                 container.classList.add('p1-active');
             } else if (activePanel.classList.contains('panel-2')) {
@@ -967,17 +658,17 @@
         });
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.addEventListener('click', function (e) {
-                e.stopPropagation();
-
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation(); 
+                
                 const currentPanel = this.closest('.glass-panel');
                 let currentIndex = panelsArray.indexOf(currentPanel);
                 let nextIndex;
 
                 if (this.classList.contains('next')) {
-                    nextIndex = (currentIndex + 1) % panelsArray.length;
+                    nextIndex = (currentIndex + 1) % panelsArray.length; 
                 } else {
-                    nextIndex = (currentIndex - 1 + panelsArray.length) % panelsArray.length;
+                    nextIndex = (currentIndex - 1 + panelsArray.length) % panelsArray.length; 
                 }
 
                 currentPanel.classList.remove('active');
